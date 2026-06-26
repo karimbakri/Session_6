@@ -1,0 +1,1030 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Python 102 · Session 06 — Instructor Guide (Full)</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&family=Sora:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --bg:#0c0e14;--bg2:#10131c;--bg3:#161b26;--card:#1b2133;
+  --border:#232d42;--border2:#2e3a54;
+  --teal:#00c9b1;--teal-dim:rgba(0,201,177,.1);
+  --orange:#f97316;--orange-dim:rgba(249,115,22,.1);
+  --blue:#60a5fa;--blue-dim:rgba(96,165,250,.1);
+  --green:#4ade80;--green-dim:rgba(74,222,128,.1);
+  --red:#f87171;--red-dim:rgba(248,113,113,.1);
+  --yellow:#facc15;--yellow-dim:rgba(250,204,21,.1);
+  --purple:#c084fc;--purple-dim:rgba(192,132,252,.1);
+  --text:#e8eaf2;--text2:#8b93ae;--text3:#4e5870;
+  --mono:'IBM Plex Mono',monospace;--sans:'Sora',sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);font-size:15px;line-height:1.8;display:flex;min-height:100vh}
+
+/* SIDEBAR */
+#sidebar{width:270px;min-width:270px;background:var(--bg2);border-right:1px solid var(--border);position:sticky;top:0;height:100vh;overflow-y:auto;display:flex;flex-direction:column}
+#sidebar::-webkit-scrollbar{width:3px}
+#sidebar::-webkit-scrollbar-thumb{background:var(--border2);border-radius:2px}
+.sb-head{padding:24px 20px 16px;border-bottom:1px solid var(--border)}
+.sb-label{font-family:var(--mono);font-size:10px;color:var(--teal);letter-spacing:.12em;text-transform:uppercase;margin-bottom:7px}
+.sb-title{font-size:13px;font-weight:600;color:var(--text);line-height:1.4}
+.sb-meta{display:flex;flex-wrap:wrap;gap:5px;margin-top:10px}
+.tag{font-family:var(--mono);font-size:10px;padding:3px 8px;border-radius:4px;border:1px solid}
+.t-teal{background:var(--teal-dim);color:var(--teal);border-color:rgba(0,201,177,.25)}
+.t-orange{background:var(--orange-dim);color:var(--orange);border-color:rgba(249,115,22,.25)}
+.t-blue{background:var(--blue-dim);color:var(--blue);border-color:rgba(96,165,250,.25)}
+nav{padding:12px 10px;flex:1}
+.nl{font-family:var(--mono);font-size:10px;color:var(--text3);letter-spacing:.12em;text-transform:uppercase;padding:2px 10px;margin:14px 0 4px}
+nav a{display:flex;align-items:center;gap:8px;padding:6px 12px;border-radius:7px;color:var(--text2);text-decoration:none;font-size:12.5px;transition:all .15s;line-height:1.4}
+nav a:hover{background:var(--bg3);color:var(--text)}
+nav a.active{background:var(--teal-dim);color:var(--teal)}
+.nd{width:5px;height:5px;border-radius:50%;background:currentColor;opacity:.5;flex-shrink:0}
+.sb-foot{padding:12px 18px;border-top:1px solid var(--border);font-family:var(--mono);font-size:10px;color:var(--text3)}
+.sb-foot span{color:var(--teal)}
+
+/* MAIN */
+#main{flex:1;padding:52px 60px 100px;max-width:920px}
+
+/* HERO */
+.hero{margin-bottom:52px;padding-bottom:36px;border-bottom:1px solid var(--border)}
+.eyebrow{display:flex;align-items:center;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+.chip{font-family:var(--mono);font-size:11px;background:var(--teal-dim);color:var(--teal);border:1px solid rgba(0,201,177,.3);padding:4px 13px;border-radius:20px}
+.divider{width:1px;height:14px;background:var(--border2)}
+.dur{font-family:var(--mono);font-size:11px;color:var(--text3)}
+h1{font-size:34px;font-weight:700;letter-spacing:-.6px;margin-bottom:10px;line-height:1.15}
+h1 em{font-style:normal;color:var(--teal)}
+.hero-sub{font-size:15px;color:var(--text2);max-width:600px;line-height:1.75;margin-bottom:22px}
+.pill-row{display:flex;flex-wrap:wrap;gap:6px}
+.pill{font-family:var(--mono);font-size:11px;padding:3px 9px;border-radius:5px;border:1px solid var(--border);color:var(--text2)}
+
+/* OVERVIEW CARDS */
+.ov-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:52px}
+.ov{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:18px}
+.ov-icon{font-size:22px;margin-bottom:9px}
+.ov-lbl{font-family:var(--mono);font-size:10px;color:var(--text3);text-transform:uppercase;letter-spacing:.1em;margin-bottom:4px}
+.ov-val{font-size:13px;font-weight:600;color:var(--text)}
+.ov-sub{font-size:12px;color:var(--text2);margin-top:3px;line-height:1.5}
+
+/* SECTIONS */
+section{margin-bottom:64px;scroll-margin-top:24px}
+h2{font-size:22px;font-weight:700;color:var(--text);margin-bottom:6px;display:flex;align-items:center;gap:10px}
+h2::before{content:'';display:block;width:3px;height:24px;background:var(--teal);border-radius:2px;flex-shrink:0}
+.section-intro{font-size:14px;color:var(--text2);margin-bottom:28px;max-width:640px;line-height:1.75;border-left:3px solid var(--border2);padding-left:16px;margin-top:10px}
+
+/* TOPIC BLOCKS */
+.topic{margin-bottom:36px}
+h3{font-size:16px;font-weight:600;color:var(--text);margin-bottom:8px;font-family:var(--mono);display:flex;align-items:center;gap:8px}
+h3 .htag{font-size:11px;padding:2px 7px;border-radius:4px;font-weight:400}
+h4{font-size:13px;font-weight:600;color:var(--teal);font-family:var(--mono);margin:16px 0 6px;text-transform:uppercase;letter-spacing:.06em}
+p{font-size:14px;color:var(--text2);margin-bottom:12px;line-height:1.8}
+p strong{color:var(--text);font-weight:500}
+
+/* CODE BLOCKS */
+.code-wrap{margin:14px 0;border-radius:11px;overflow:hidden;border:1px solid var(--border)}
+.code-header{background:var(--bg3);padding:8px 16px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--border)}
+.code-filename{font-family:var(--mono);font-size:11px;color:var(--text3)}
+.code-purpose{font-family:var(--mono);font-size:11px;color:var(--teal)}
+.mac-dots{display:flex;gap:5px}
+.mac-dots span{width:11px;height:11px;border-radius:50%}
+pre{background:#0d1117;padding:20px 22px;overflow-x:auto;font-family:var(--mono);font-size:12.5px;line-height:2;margin:0}
+.kw{color:#c084fc}.fn{color:#60a5fa}.st{color:#4ade80}.cm{color:#525d78;font-style:italic}.num{color:#fb923c}.var{color:#f472b6}.cls{color:#facc15}.op{color:#94a3b8}
+code{font-family:var(--mono);font-size:12px;background:var(--bg3);color:var(--teal);padding:1px 5px;border-radius:3px}
+
+/* ANNOTATED CODE — line-by-line explanation */
+.annotated{margin:14px 0}
+.ann-line{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--border);border-radius:0;overflow:hidden}
+.ann-line:first-child{border-radius:10px 10px 0 0}
+.ann-line:last-child{border-radius:0 0 10px 10px}
+.ann-line+.ann-line{border-top:none}
+.ann-code{background:#0d1117;padding:9px 16px;font-family:var(--mono);font-size:12px;line-height:1.6;color:#cdd6f4;border-right:1px solid var(--border)}
+.ann-note{background:var(--card);padding:9px 14px;font-size:12px;color:var(--text2);line-height:1.6;display:flex;align-items:center}
+.ann-note strong{color:var(--text);font-weight:500}
+.ann-sep{background:#0d1117;grid-column:1/-1;padding:4px 16px;font-family:var(--mono);font-size:10px;color:var(--text3);border-top:1px solid var(--border2);letter-spacing:.06em;text-transform:uppercase}
+
+/* BOXES */
+.tip{border-radius:10px;padding:14px 18px;margin:14px 0;display:flex;gap:12px;font-size:13.5px;line-height:1.7}
+.tip-icon{font-size:18px;flex-shrink:0;margin-top:1px}
+.tip-body strong{color:var(--text);font-weight:600;display:block;margin-bottom:3px}
+.tip.say{background:rgba(0,201,177,.07);border:1px solid rgba(0,201,177,.2)}
+.tip.warn{background:rgba(250,204,21,.07);border:1px solid rgba(250,204,21,.2)}
+.tip.danger{background:rgba(248,113,113,.07);border:1px solid rgba(248,113,113,.2)}
+.tip.info{background:rgba(96,165,250,.07);border:1px solid rgba(96,165,250,.2)}
+.tip.time{background:rgba(249,115,22,.07);border:1px solid rgba(249,115,22,.2)}
+
+/* WHAT-TO-SAY SCRIPT */
+.script-box{background:rgba(0,201,177,.05);border:1px solid rgba(0,201,177,.2);border-radius:10px;padding:18px 20px;margin:14px 0}
+.script-label{font-family:var(--mono);font-size:10px;color:var(--teal);text-transform:uppercase;letter-spacing:.1em;margin-bottom:10px}
+.script-text{font-size:13.5px;color:var(--text);line-height:1.85;font-style:italic}
+.script-text em{font-style:normal;color:var(--teal)}
+
+/* TIMELINE */
+.timeline{display:flex;flex-direction:column}
+.tl-row{display:flex;gap:0}
+.tl-time-col{width:90px;min-width:90px;padding-right:16px;padding-top:3px;text-align:right}
+.tl-t{font-family:var(--mono);font-size:12px;color:var(--teal);font-weight:500}
+.tl-d{font-family:var(--mono);font-size:10px;color:var(--text3);margin-top:2px}
+.tl-mid{width:1px;background:var(--border2);position:relative;margin:0 16px;flex-shrink:0}
+.tl-dot{width:10px;height:10px;border-radius:50%;background:var(--teal);border:2px solid var(--bg2);position:absolute;left:-4.5px;top:6px}
+.tl-body{flex:1;padding-bottom:30px}
+.tl-title{font-size:14px;font-weight:600;color:var(--text);margin-bottom:5px}
+.tl-desc{font-size:13px;color:var(--text2);line-height:1.65;margin-bottom:8px}
+.tl-tags{display:flex;gap:5px;flex-wrap:wrap}
+.tl-tag{font-family:var(--mono);font-size:10px;padding:2px 7px;border-radius:4px}
+.demo{background:var(--blue-dim);color:var(--blue)}.explain{background:var(--teal-dim);color:var(--teal)}.practice{background:var(--orange-dim);color:var(--orange)}.qa{background:var(--purple-dim);color:var(--purple)}
+
+/* TABLES */
+table{width:100%;border-collapse:collapse;font-size:13px;margin:14px 0}
+th{font-family:var(--mono);font-size:11px;color:var(--text3);text-align:left;padding:9px 13px;border-bottom:1px solid var(--border2);text-transform:uppercase;letter-spacing:.07em}
+td{padding:11px 13px;border-bottom:1px solid var(--border);color:var(--text2);vertical-align:top;line-height:1.6}
+tr:last-child td{border-bottom:none}
+td code{font-size:11.5px}
+td strong{color:var(--text);font-weight:500}
+
+/* CHECKLIST */
+ul.check{list-style:none;display:flex;flex-direction:column;gap:8px;margin:10px 0}
+ul.check li{display:flex;gap:10px;font-size:13.5px;color:var(--text2);line-height:1.6}
+ul.check li::before{content:'';display:block;width:17px;height:17px;border-radius:5px;border:1px solid var(--border2);flex-shrink:0;margin-top:2px}
+ul.check.done li::before{background:var(--teal-dim);border-color:var(--teal);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 6l3 3 5-5' stroke='%2300c9b1' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:center}
+
+/* TWO COL */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:14px 0}
+
+/* CONCEPT CARD */
+.ccard{background:var(--card);border:1px solid var(--border);border-radius:11px;padding:18px 20px}
+.ccard h4{margin-top:0;color:var(--teal)}
+.ccard p{font-size:13px;margin-bottom:0}
+
+/* PHASE */
+.phase-list{display:flex;flex-direction:column;gap:14px}
+.phase{display:flex;gap:14px}
+.ph-num{font-family:var(--mono);font-size:11px;font-weight:600;color:var(--teal);background:var(--teal-dim);border:1px solid rgba(0,201,177,.2);border-radius:6px;padding:4px 10px;flex-shrink:0;min-width:72px;text-align:center}
+.ph-body{}
+.ph-title{font-size:13.5px;font-weight:600;color:var(--text);margin-bottom:3px}
+.ph-desc{font-size:13px;color:var(--text2);line-height:1.65}
+</style>
+</head>
+<body>
+
+<aside id="sidebar">
+  <div class="sb-head">
+    <div class="sb-label">Python 102 · Instructor Guide</div>
+    <div class="sb-title">Session 06 — Databases &amp; Pandas</div>
+    <div class="sb-meta">
+      <span class="tag t-teal">Full detail</span>
+      <span class="tag t-orange">2 hours</span>
+      <span class="tag t-blue">06 / 10</span>
+    </div>
+  </div>
+  <nav>
+    <div class="nl">Preparation</div>
+    <a href="#overview"><span class="nd"></span>Session overview</a>
+    <a href="#timeline"><span class="nd"></span>Timeline</a>
+    <a href="#prereqs"><span class="nd"></span>Prereqs &amp; setup</a>
+    <a href="#bigpicture"><span class="nd"></span>Big picture first</a>
+
+    <div class="nl">Block 1 — SQLite</div>
+    <a href="#what-is-sqlite"><span class="nd"></span>What is SQLite?</a>
+    <a href="#connect"><span class="nd"></span>Connecting &amp; creating</a>
+    <a href="#crud-insert"><span class="nd"></span>INSERT (Create)</a>
+    <a href="#crud-read"><span class="nd"></span>SELECT (Read)</a>
+    <a href="#crud-update"><span class="nd"></span>UPDATE &amp; DELETE</a>
+    <a href="#params"><span class="nd"></span>Parameterized queries</a>
+    <a href="#row-factory"><span class="nd"></span>row_factory</a>
+
+    <div class="nl">Block 2 — Pandas</div>
+    <a href="#what-is-pandas"><span class="nd"></span>What is Pandas?</a>
+    <a href="#loading"><span class="nd"></span>Loading data</a>
+    <a href="#inspect"><span class="nd"></span>Inspecting a DataFrame</a>
+    <a href="#filter-sort"><span class="nd"></span>Filtering &amp; sorting</a>
+    <a href="#groupby"><span class="nd"></span>groupby + agg</a>
+
+    <div class="nl">Block 3 — Bridge</div>
+    <a href="#read-sql"><span class="nd"></span>pd.read_sql()</a>
+    <a href="#to-sql"><span class="nd"></span>df.to_sql()</a>
+    <a href="#pipeline"><span class="nd"></span>Full pipeline</a>
+
+    <div class="nl">Delivery</div>
+    <a href="#errors"><span class="nd"></span>Common errors</a>
+    <a href="#tips"><span class="nd"></span>Instructor tips</a>
+    <a href="#project"><span class="nd"></span>Mini project</a>
+  </nav>
+  <div class="sb-foot">Python 102 · <span>Session 06</span></div>
+</aside>
+
+<main id="main">
+
+<!-- ══════════════════════════════════════════════════════════
+     HERO
+═══════════════════════════════════════════════════════════ -->
+<div class="hero" id="overview">
+  <div class="eyebrow">
+    <span class="chip">Session 06 of 10</span>
+    <div class="divider"></div>
+    <span class="dur">120 min · 5 exercises · 1 mini project</span>
+  </div>
+  <h1>Databases &amp; <em>Pandas</em></h1>
+  <p class="hero-sub">This guide assumes you have not taught this session before. Every concept is explained from scratch — what it is, why it exists, and exactly what to say and type in front of students. Read it fully before class.</p>
+  <div class="pill-row">
+    <span class="pill">sqlite3</span><span class="pill">CRUD</span><span class="pill">Parameterized queries</span>
+    <span class="pill">row_factory</span><span class="pill">pd.read_csv()</span>
+    <span class="pill">Filtering &amp; sorting</span><span class="pill">groupby + agg</span>
+    <span class="pill">pd.read_sql()</span><span class="pill">df.to_sql()</span><span class="pill">to_csv()</span>
+  </div>
+</div>
+
+<div class="ov-grid">
+  <div class="ov"><div class="ov-icon">🎯</div><div class="ov-lbl">Session goal</div><div class="ov-val">SQL + Pandas fluency</div><div class="ov-sub">Students read, store, and analyse tabular data from end to end</div></div>
+  <div class="ov"><div class="ov-icon">💡</div><div class="ov-lbl">Key insight</div><div class="ov-val">SQL filters at the source</div><div class="ov-sub">Pandas transforms in memory — use each where it's strongest</div></div>
+  <div class="ov"><div class="ov-icon">🏗</div><div class="ov-lbl">Mini project</div><div class="ov-val">Student Grade Analyser</div><div class="ov-sub">Full pipeline: seed DB → validate → analyse → export CSV</div></div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════
+     TIMELINE
+═══════════════════════════════════════════════════════════ -->
+<section id="timeline">
+  <h2>Session timeline</h2>
+  <p class="section-intro">Use this as your minute-by-minute anchor. The two hard time gates are marked in orange — protect them. If you fall behind, the notes below each block tell you what to cut.</p>
+  <div class="timeline">
+
+    <div class="tl-row">
+      <div class="tl-time-col"><div class="tl-t">0:00</div><div class="tl-d">10 min</div></div>
+      <div class="tl-mid"><div class="tl-dot"></div></div>
+      <div class="tl-body">
+        <div class="tl-title">Warm-up: "where does data go when Python stops?"</div>
+        <div class="tl-desc">Ask the class: if you build a contacts app with a Python list and close the terminal, what happens to the data? Surface the problem — everything disappears. Then introduce SQLite as the solution: a file on disk that persists forever. This takes 5 minutes and earns 45 minutes of student motivation.</div>
+        <div class="tl-tags"><span class="tl-tag explain">explain</span><span class="tl-tag qa">discussion</span></div>
+      </div>
+    </div>
+
+    <div class="tl-row">
+      <div class="tl-time-col"><div class="tl-t">0:10</div><div class="tl-d">25 min</div></div>
+      <div class="tl-mid"><div class="tl-dot"></div></div>
+      <div class="tl-body">
+        <div class="tl-title">Block 1A — SQLite: connect, schema, CRUD</div>
+        <div class="tl-desc">Live-code a contacts database from an empty file. Introduce <code>connect()</code>, the context manager, <code>CREATE TABLE</code>, <code>INSERT</code>, <code>SELECT</code>, <code>UPDATE</code>, <code>DELETE</code>, and <code>row_factory</code>. Do not rush — students are seeing SQL for the first time.</div>
+        <div class="tl-tags"><span class="tl-tag demo">live demo</span><span class="tl-tag explain">explain</span></div>
+      </div>
+    </div>
+
+    <div class="tl-row">
+      <div class="tl-time-col"><div class="tl-t">0:35</div><div class="tl-d">10 min</div></div>
+      <div class="tl-mid"><div class="tl-dot"></div></div>
+      <div class="tl-body">
+        <div class="tl-title">Block 1B — SQL injection &amp; parameterized queries</div>
+        <div class="tl-desc">Type the injection attack live. Show it deleting the table. Then fix it with <code>?</code> placeholders. This is the most memorable 10 minutes of the session — do not skip it.</div>
+        <div class="tl-tags"><span class="tl-tag demo">live demo</span><span class="tl-tag explain">explain</span></div>
+      </div>
+    </div>
+
+    <div class="tl-row">
+      <div class="tl-time-col"><div class="tl-t">0:45</div><div class="tl-d">15 min</div></div>
+      <div class="tl-mid"><div class="tl-dot"></div></div>
+      <div class="tl-body">
+        <div class="tl-title">Exercise 1 — Contacts CRUD (independent)</div>
+        <div class="tl-desc">Students implement the four helper functions from the scaffold. Walk the room. The two most common mistakes: missing <code>commit()</code> and using an f-string in the query. Catch these early.</div>
+        <div class="tl-tags"><span class="tl-tag practice">practice</span></div>
+      </div>
+    </div>
+
+    <div class="tl-row">
+      <div class="tl-time-col"><div class="tl-t" style="color:var(--orange)">1:00 ⏱</div><div class="tl-d" style="color:var(--orange)">GATE 1</div></div>
+      <div class="tl-mid"><div class="tl-dot" style="background:var(--orange)"></div></div>
+      <div class="tl-body">
+        <div class="tl-title" style="color:var(--orange)">Time gate — must start Pandas block here</div>
+        <div class="tl-desc">If you are not here by 1:00, skip Exercise 2 entirely. Students can do the Titanic exploration at home. The Pandas → groupby → bridge chain needs 35 continuous minutes.</div>
+        <div class="tl-tags"><span class="tl-tag" style="background:var(--orange-dim);color:var(--orange)">hard gate</span></div>
+      </div>
+    </div>
+
+    <div class="tl-row">
+      <div class="tl-time-col"><div class="tl-t">1:00</div><div class="tl-d">20 min</div></div>
+      <div class="tl-mid"><div class="tl-dot"></div></div>
+      <div class="tl-body">
+        <div class="tl-title">Block 2 — Pandas: load, inspect, filter, sort</div>
+        <div class="tl-desc">Load the Titanic CSV live. Walk through <code>.info()</code>, <code>.isnull()</code>, boolean indexing with <code>&amp;</code>, and <code>.sort_values()</code>. Key message: a DataFrame is a typed spreadsheet in memory, not a list of dicts.</div>
+        <div class="tl-tags"><span class="tl-tag demo">live demo</span><span class="tl-tag explain">explain</span></div>
+      </div>
+    </div>
+
+    <div class="tl-row">
+      <div class="tl-time-col"><div class="tl-t">1:20</div><div class="tl-d">15 min</div></div>
+      <div class="tl-mid"><div class="tl-dot"></div></div>
+      <div class="tl-body">
+        <div class="tl-title">Block 3 — groupby + agg + SQL–Pandas bridge</div>
+        <div class="tl-desc">Demo groupby on sales data. Then introduce <code>pd.read_sql()</code> and <code>df.to_sql()</code>. Draw the SQL↔Pandas boundary on the board — this is the conceptual centrepiece of the session and students should be able to articulate the decision rule before they leave.</div>
+        <div class="tl-tags"><span class="tl-tag demo">live demo</span><span class="tl-tag explain">explain</span></div>
+      </div>
+    </div>
+
+    <div class="tl-row">
+      <div class="tl-time-col"><div class="tl-t" style="color:var(--orange)">1:35 ⏱</div><div class="tl-d" style="color:var(--orange)">GATE 2</div></div>
+      <div class="tl-mid"><div class="tl-dot" style="background:var(--orange)"></div></div>
+      <div class="tl-body">
+        <div class="tl-title" style="color:var(--orange)">Time gate — must start project intro here</div>
+        <div class="tl-desc">If you are still on groupby at 1:35, wrap up and move on. Students do not need to see all edge cases in class — they will encounter them in the project.</div>
+        <div class="tl-tags"><span class="tl-tag" style="background:var(--orange-dim);color:var(--orange)">hard gate</span></div>
+      </div>
+    </div>
+
+    <div class="tl-row">
+      <div class="tl-time-col"><div class="tl-t">1:35</div><div class="tl-d">20 min</div></div>
+      <div class="tl-mid"><div class="tl-dot"></div></div>
+      <div class="tl-body">
+        <div class="tl-title">Mini project — Student Grade Analyser (start in class)</div>
+        <div class="tl-desc">Walk through the project spec. Students start Phase 1 (DB setup) and Phase 2 (load &amp; validate) in class. Phases 3–5 are independent work or homework.</div>
+        <div class="tl-tags"><span class="tl-tag practice">practice</span></div>
+      </div>
+    </div>
+
+    <div class="tl-row">
+      <div class="tl-time-col"><div class="tl-t">1:55</div><div class="tl-d">5 min</div></div>
+      <div class="tl-mid"><div class="tl-dot"></div></div>
+      <div class="tl-body">
+        <div class="tl-title">Wrap-up &amp; recap</div>
+        <div class="tl-desc">Ask students to state the SQL–Pandas decision rule aloud. Preview Session 07: APIs &amp; HTTP requests build directly on the pipeline pattern from Exercise 5.</div>
+        <div class="tl-tags"><span class="tl-tag qa">Q&amp;A</span></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════
+     PREREQS
+═══════════════════════════════════════════════════════════ -->
+<section id="prereqs">
+  <h2>Prerequisites &amp; environment setup</h2>
+  <p class="section-intro">Run this at the very start of class. Do not assume anything is installed. Students who can't run the check should pip-install while you do the warm-up.</p>
+
+  <div class="two">
+    <div class="ccard">
+      <h4>What students must already know</h4>
+      <ul class="check done">
+        <li>Python functions — defining, calling, returning values</li>
+        <li>Lists and dicts — creating, looping, indexing</li>
+        <li>Writing a Python module (multiple functions in one file)</li>
+        <li>Basic <code>for</code> loops and comprehensions (Session 01)</li>
+        <li>How to run a <code>.py</code> file from the terminal</li>
+      </ul>
+    </div>
+    <div class="ccard">
+      <h4>Environment check — type this live</h4>
+      <p>Ask everyone to run this in their terminal before you begin:</p>
+      <div class="code-wrap">
+        <pre><span class="cm"># Run in terminal — both must print OK</span>
+python -c <span class="st">"import sqlite3; print('sqlite3 OK')"</span>
+python -c <span class="st">"import pandas; print('pandas OK')"</span>
+
+<span class="cm"># If pandas is missing:</span>
+pip install pandas requests</pre>
+      </div>
+      <p><code>sqlite3</code> is part of Python's standard library — it is always available. <code>pandas</code> must be installed separately.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════
+     BIG PICTURE
+═══════════════════════════════════════════════════════════ -->
+<section id="bigpicture">
+  <h2>Big picture — say this first</h2>
+  <p class="section-intro">Before typing a single line, spend 5 minutes drawing this mental model. Students who understand the why learn the how 3× faster.</p>
+
+  <div class="script-box">
+    <div class="script-label">📢 What to say to the class</div>
+    <div class="script-text">
+      "Every program we've written so far loses its data the moment you close the terminal. Imagine building a contacts app — you add 200 people, close Python, and they're gone. <em>That's the problem today solves.</em><br><br>
+      We're going to learn two things. First: SQLite — a database that lives as a file on your hard drive and keeps data forever. Second: Pandas — a library that lets you analyse that data like a powerful spreadsheet, entirely in Python.<br><br>
+      By the end of today, you'll be able to build a complete data pipeline: fetch data from the internet, store it in a database, analyse it with Pandas, and export a report to CSV. That's the literal job description of a data engineer."
+    </div>
+  </div>
+
+  <div class="tip info">
+    <span class="tip-icon">🗺</span>
+    <div class="tip-body">
+      <strong>Draw this on the board and leave it up the whole session.</strong>
+      <br>Left box: <code>contacts.db</code> (file on disk) → arrow right labelled <code>pd.read_sql()</code> → Right box: DataFrame in memory → arrow back left labelled <code>df.to_sql()</code>. Students will refer to it constantly when confused about which side they're on.
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════
+     WHAT IS SQLITE
+═══════════════════════════════════════════════════════════ -->
+<section id="what-is-sqlite">
+  <h2>What is SQLite?</h2>
+  <p class="section-intro">Explain this concept before opening an editor. Students need the mental model before they see the code.</p>
+
+  <div class="topic">
+    <p><strong>SQLite is a database that lives in a single file.</strong> Most databases require a separate server process running on your machine or in the cloud (MySQL, PostgreSQL). SQLite requires nothing — it is just a <code>.db</code> file. Python's <code>sqlite3</code> module is built into the standard library, meaning it is available in every Python installation with no extra install.</p>
+
+    <p><strong>A database contains tables.</strong> Think of a table exactly like a spreadsheet tab: it has named columns and rows of data. A contacts database might have one table called <code>contacts</code> with columns <code>id</code>, <code>name</code>, <code>email</code>, <code>phone</code>.</p>
+
+    <p><strong>SQL is the language you use to talk to it.</strong> SQL (Structured Query Language) is a separate mini-language inside Python strings. The four operations students need today are: CREATE TABLE, INSERT, SELECT, UPDATE, DELETE — known collectively as CRUD (Create, Read, Update, Delete).</p>
+
+    <div class="tip say">
+      <span class="tip-icon">💬</span>
+      <div class="tip-body">
+        <strong>Say to the class:</strong>
+        "SQLite is the most-deployed database engine in the world. It's inside your phone, your browser, and almost every desktop application you've ever used. It's also the easiest database to learn on because there's literally nothing to install."
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════
+     CONNECT & CREATE
+═══════════════════════════════════════════════════════════ -->
+<section id="connect">
+  <h2>Connecting &amp; creating a table</h2>
+  <p class="section-intro">Type this live — do not paste. Students need to see it built from nothing. Explain every line before you type it.</p>
+
+  <div class="topic">
+    <h4>The code — annotated line by line</h4>
+    <div class="annotated">
+      <div class="ann-line"><div class="ann-code"><span class="kw">import</span> sqlite3</div><div class="ann-note">Imports Python's built-in database module. No pip install needed — it ships with Python.</div></div>
+      <div class="ann-line"><div class="ann-code">&nbsp;</div><div class="ann-note"></div></div>
+      <div class="ann-line"><div class="ann-code">DB = <span class="st">"contacts.db"</span></div><div class="ann-note">A constant for the filename. SQLite creates this file on disk if it doesn't exist, or opens it if it does.</div></div>
+      <div class="ann-line"><div class="ann-code">&nbsp;</div><div class="ann-note"></div></div>
+      <div class="ann-line"><div class="ann-code"><span class="kw">with</span> sqlite3.<span class="fn">connect</span>(DB) <span class="kw">as</span> conn:</div><div class="ann-note"><strong>Opens a connection</strong> to the DB file. The <code>with</code> block auto-commits on success and auto-rolls-back on error. Always use <code>with</code> — it prevents data loss.</div></div>
+      <div class="ann-line"><div class="ann-code">    conn.<span class="fn">execute</span>(<span class="st">"""</span></div><div class="ann-note"><code>conn.execute()</code> sends a SQL command to the database. The triple-quote string lets us write multi-line SQL cleanly.</div></div>
+      <div class="ann-line"><div class="ann-code">        <span class="kw">CREATE TABLE IF NOT EXISTS</span> contacts (</div><div class="ann-note"><code>IF NOT EXISTS</code> prevents an error if you run the script twice. Without it, the second run crashes with "table already exists".</div></div>
+      <div class="ann-line"><div class="ann-code">            id    <span class="cls">INTEGER PRIMARY KEY AUTOINCREMENT</span>,</div><div class="ann-note"><strong>id</strong> is a unique number for each row. <code>PRIMARY KEY</code> means no two rows share the same id. <code>AUTOINCREMENT</code> means SQLite assigns the next number automatically — you never type it manually.</div></div>
+      <div class="ann-line"><div class="ann-code">            name  <span class="cls">TEXT NOT NULL</span>,</div><div class="ann-note"><code>TEXT</code> is SQLite's string type. <code>NOT NULL</code> means this column is required — inserting a row without a name will raise an error.</div></div>
+      <div class="ann-line"><div class="ann-code">            email <span class="cls">TEXT UNIQUE</span>,</div><div class="ann-note"><code>UNIQUE</code> means no two rows can have the same email. Attempting to insert a duplicate email raises an <code>IntegrityError</code>.</div></div>
+      <div class="ann-line"><div class="ann-code">            phone <span class="cls">TEXT</span></div><div class="ann-note">No constraint — phone is optional. A row with <code>phone = None</code> is valid.</div></div>
+      <div class="ann-line"><div class="ann-code">        )</div><div class="ann-note">Closes the column list.</div></div>
+      <div class="ann-line"><div class="ann-code">    <span class="st">"""</span>)</div><div class="ann-note">Closes the triple-quote string and the <code>execute()</code> call.</div></div>
+    </div>
+
+    <div class="tip warn">
+      <span class="tip-icon">⚠️</span>
+      <div class="tip-body">
+        <strong>Students will ask: "Where is the file?"</strong> Tell them to look in the same folder as their Python script. After running this code, they will see <code>contacts.db</code> appear. You can open it in VS Code with the SQLite Viewer extension, or at <a href="https://sqliteviewer.app" style="color:var(--teal)">sqliteviewer.app</a> — showing the file in a viewer makes the concept concrete.
+      </div>
+    </div>
+
+    <div class="tip info">
+      <span class="tip-icon">💡</span>
+      <div class="tip-body">
+        <strong>What about <code>conn.commit()</code>?</strong> When you use a <code>with</code> block, Python calls <code>commit()</code> automatically when the block exits successfully. If you do NOT use a <code>with</code> block, you must call <code>conn.commit()</code> yourself after every INSERT/UPDATE/DELETE, or the data is not saved. This is the #1 source of confusion in this session — address it proactively.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════
+     INSERT
+═══════════════════════════════════════════════════════════ -->
+<section id="crud-insert">
+  <h2>INSERT — adding rows</h2>
+  <p class="section-intro">Teach INSERT after the table exists. Type this immediately after the CREATE TABLE code above.</p>
+
+  <div class="topic">
+    <p><strong>INSERT adds a new row to a table.</strong> The SQL syntax is: <code>INSERT INTO table_name (column1, column2) VALUES (value1, value2)</code>. You list the columns you're providing, then their values in the same order.</p>
+
+    <div class="annotated">
+      <div class="ann-sep">Using a context manager — auto-commits on exit</div>
+      <div class="ann-line"><div class="ann-code"><span class="kw">with</span> sqlite3.<span class="fn">connect</span>(DB) <span class="kw">as</span> conn:</div><div class="ann-note">Opens a fresh connection. Each function opens and closes its own connection — this is the safest pattern for beginners.</div></div>
+      <div class="ann-line"><div class="ann-code">    cursor = conn.<span class="fn">execute</span>(</div><div class="ann-note">We capture the return value this time — it's a <strong>cursor</strong> object that tells us what happened (how many rows changed, what id was assigned, etc.)</div></div>
+      <div class="ann-line"><div class="ann-code">        <span class="st">"INSERT INTO contacts (name, email, phone) VALUES (?, ?, ?)"</span>,</div><div class="ann-note">The three <code>?</code> are <strong>placeholders</strong> — they will be replaced by the actual values in the next argument. This is how you prevent SQL injection. See the dedicated section below.</div></div>
+      <div class="ann-line"><div class="ann-code">        (name, email, phone)</div><div class="ann-note">A <strong>tuple</strong> of values, one per placeholder, in the same order. The sqlite3 driver replaces each <code>?</code> with the corresponding value, safely escaping any special characters.</div></div>
+      <div class="ann-line"><div class="ann-code">    )</div><div class="ann-note">Closes the <code>execute()</code> call.</div></div>
+      <div class="ann-line"><div class="ann-code">    conn.<span class="fn">commit</span>()</div><div class="ann-note">Saves the INSERT to disk. Without this, the row exists only in memory and vanishes when the connection closes. If using a <code>with</code> block without explicit commit, Python does it automatically on exit.</div></div>
+      <div class="ann-line"><div class="ann-code">    <span class="kw">return</span> cursor.lastrowid</div><div class="ann-note"><code>lastrowid</code> is the auto-assigned <code>id</code> of the row we just inserted. Returning it lets callers know which id was created.</div></div>
+    </div>
+
+    <div class="tip warn">
+      <span class="tip-icon">⚠️</span>
+      <div class="tip-body">
+        <strong>Single-value tuple gotcha.</strong> If you're passing only one value, you must write <code>(value,)</code> with a trailing comma — not <code>(value)</code>. Without the comma, Python interprets it as a parenthesised expression, not a tuple. The sqlite3 driver will raise a <code>ProgrammingError</code> because it expects a sequence.
+        <br><br>Example: <code>execute("DELETE FROM contacts WHERE id=?", (contact_id,))</code> ← correct. <code>(contact_id)</code> ← wrong.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════
+     SELECT
+═══════════════════════════════════════════════════════════ -->
+<section id="crud-read">
+  <h2>SELECT — reading rows</h2>
+  <p class="section-intro">SELECT is the most important SQL statement. Students will use it far more than INSERT, UPDATE, or DELETE.</p>
+
+  <div class="topic">
+    <p><strong>SELECT retrieves rows from a table.</strong> After executing a SELECT, you call a fetch method on the cursor to get the results. There are three:</p>
+
+    <table>
+      <tr><th>Method</th><th>Returns</th><th>Use when</th></tr>
+      <tr><td><code>fetchone()</code></td><td>One row, or <code>None</code> if no results</td><td>Looking up a single record by id</td></tr>
+      <tr><td><code>fetchmany(n)</code></td><td>A list of up to <em>n</em> rows</td><td>Paging through large results</td></tr>
+      <tr><td><code>fetchall()</code></td><td>A list of all remaining rows</td><td>Small tables where you want everything</td></tr>
+    </table>
+
+    <div class="annotated">
+      <div class="ann-sep">get_all_contacts() — full table read</div>
+      <div class="ann-line"><div class="ann-code"><span class="kw">with</span> sqlite3.<span class="fn">connect</span>(DB) <span class="kw">as</span> conn:</div><div class="ann-note">Opens a connection. Since we're only reading, there's nothing to commit — but using <code>with</code> is still best practice.</div></div>
+      <div class="ann-line"><div class="ann-code">    conn.row_factory = sqlite3.Row</div><div class="ann-note">Must be set <em>before</em> executing any query. Changes how rows are returned — see the dedicated row_factory section below.</div></div>
+      <div class="ann-line"><div class="ann-code">    rows = conn.<span class="fn">execute</span>(</div><div class="ann-note">Executes the SQL and returns a cursor. We immediately chain <code>.fetchall()</code> below.</div></div>
+      <div class="ann-line"><div class="ann-code">        <span class="st">"SELECT * FROM contacts ORDER BY name"</span></div><div class="ann-note"><code>SELECT *</code> means "return all columns". <code>ORDER BY name</code> sorts alphabetically. You can also select specific columns: <code>SELECT name, email FROM contacts</code>.</div></div>
+      <div class="ann-line"><div class="ann-code">    ).<span class="fn">fetchall</span>()</div><div class="ann-note">Returns a list of all rows. Each row is a <code>sqlite3.Row</code> object (because we set <code>row_factory</code>). An empty table returns an empty list — never <code>None</code>.</div></div>
+      <div class="ann-sep">get_contact_by_id() — single row lookup</div>
+      <div class="ann-line"><div class="ann-code">    row = conn.<span class="fn">execute</span>(</div><div class="ann-note"></div></div>
+      <div class="ann-line"><div class="ann-code">        <span class="st">"SELECT * FROM contacts WHERE id = ?"</span>,</div><div class="ann-note"><code>WHERE</code> filters which rows are returned. Without a <code>WHERE</code> clause, SELECT returns every row in the table.</div></div>
+      <div class="ann-line"><div class="ann-code">        (contact_id,)</div><div class="ann-note">The parameterized value. Trailing comma required for single-element tuple.</div></div>
+      <div class="ann-line"><div class="ann-code">    ).<span class="fn">fetchone</span>()</div><div class="ann-note">Returns one row, or <code>None</code> if the id doesn't exist. Always check: <code>if row is None: ...</code> before accessing <code>row['name']</code>.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════
+     UPDATE & DELETE
+═══════════════════════════════════════════════════════════ -->
+<section id="crud-update">
+  <h2>UPDATE &amp; DELETE</h2>
+  <p class="section-intro">Cover these together — they follow the same pattern and have the same critical gotcha.</p>
+
+  <div class="topic">
+    <p><strong>UPDATE changes existing rows. DELETE removes them.</strong> Both require a <code>WHERE</code> clause — without one, you update or delete every single row in the table. This is the most dangerous mistake in SQL.</p>
+
+    <div class="annotated">
+      <div class="ann-sep">update_email() — change one column on one row</div>
+      <div class="ann-line"><div class="ann-code">    cursor = conn.<span class="fn">execute</span>(</div><div class="ann-note">Capture the cursor to check <code>rowcount</code>.</div></div>
+      <div class="ann-line"><div class="ann-code">        <span class="st">"UPDATE contacts SET email = ? WHERE id = ?"</span>,</div><div class="ann-note"><code>SET column = ?</code> specifies what to change. The <code>WHERE id = ?</code> limits the update to one specific row. Without <code>WHERE</code>, every email in the table would change.</div></div>
+      <div class="ann-line"><div class="ann-code">        (new_email, contact_id)</div><div class="ann-note">Note the order: <code>new_email</code> goes with the first <code>?</code> (in SET), <code>contact_id</code> goes with the second <code>?</code> (in WHERE). Order must match the placeholders exactly.</div></div>
+      <div class="ann-line"><div class="ann-code">    )</div><div class="ann-note"></div></div>
+      <div class="ann-line"><div class="ann-code">    conn.<span class="fn">commit</span>()</div><div class="ann-note">UPDATE modifies data — must commit to save to disk.</div></div>
+      <div class="ann-line"><div class="ann-code">    <span class="kw">return</span> cursor.rowcount > <span class="num">0</span></div><div class="ann-note"><code>rowcount</code> is how many rows were affected. If you passed a non-existent id, rowcount is 0 — returning False tells the caller the update failed silently rather than crashing.</div></div>
+      <div class="ann-sep">delete_contact() — same pattern</div>
+      <div class="ann-line"><div class="ann-code">    cursor = conn.<span class="fn">execute</span>(</div><div class="ann-note"></div></div>
+      <div class="ann-line"><div class="ann-code">        <span class="st">"DELETE FROM contacts WHERE id = ?"</span>,</div><div class="ann-note">Without <code>WHERE</code>, this deletes every row. SQLite would not warn you. Always triple-check WHERE clauses in DELETE statements.</div></div>
+      <div class="ann-line"><div class="ann-code">        (contact_id,)</div><div class="ann-note">Single-value tuple — trailing comma required.</div></div>
+      <div class="ann-line"><div class="ann-code">    )</div><div class="ann-note"></div></div>
+      <div class="ann-line"><div class="ann-code">    conn.<span class="fn">commit</span>()</div><div class="ann-note"></div></div>
+      <div class="ann-line"><div class="ann-code">    <span class="kw">return</span> cursor.rowcount > <span class="num">0</span></div><div class="ann-note">Returns True if a row was deleted, False if no row matched the id.</div></div>
+    </div>
+
+    <div class="tip danger">
+      <span class="tip-icon">🔴</span>
+      <div class="tip-body">
+        <strong>Demonstrate the danger of missing WHERE.</strong> Type <code>conn.execute("DELETE FROM contacts")</code> live and run it. Show the table is now empty. Undo by re-running your seed function. Students remember this forever — it's worth one minute.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════
+     PARAMETERIZED QUERIES
+═══════════════════════════════════════════════════════════ -->
+<section id="params">
+  <h2>Parameterized queries &amp; SQL injection</h2>
+  <p class="section-intro">This is the most important security concept in this session. Do not rush it. Students who understand why they're using <code>?</code> will never forget to use it.</p>
+
+  <div class="topic">
+    <p><strong>SQL injection is when a user's input accidentally (or intentionally) becomes part of the SQL command itself.</strong> If you build SQL strings with f-strings or string concatenation, an attacker can type SQL code as their "input" and your program will execute it.</p>
+
+    <div class="tip danger">
+      <span class="tip-icon">🔴</span>
+      <div class="tip-body">
+        <strong>Type this live and run it.</strong> The silence when students see the table disappear is the best teaching moment of the session.
+      </div>
+    </div>
+
+    <div class="annotated">
+      <div class="ann-sep">❌ DANGEROUS — never do this</div>
+      <div class="ann-line"><div class="ann-code">name = <span class="st">"'; DROP TABLE contacts; --"</span></div><div class="ann-note">This is a classic injection payload. The <code>'</code> closes the string early, <code>DROP TABLE contacts</code> deletes the table, and <code>--</code> comments out the rest of the query.</div></div>
+      <div class="ann-line"><div class="ann-code">conn.<span class="fn">execute</span>(</div><div class="ann-note"></div></div>
+      <div class="ann-line"><div class="ann-code">    <span class="var">f</span><span class="st">"INSERT INTO contacts (name) VALUES ('</span><span class="var">{name}</span><span class="st">')"</span></div><div class="ann-note">Python fills in the f-string BEFORE sending it to SQLite. The resulting SQL is: <code>INSERT INTO contacts (name) VALUES (''; DROP TABLE contacts; --')</code> — SQLite executes ALL of it.</div></div>
+      <div class="ann-line"><div class="ann-code">)</div><div class="ann-note">After running this, the contacts table no longer exists.</div></div>
+      <div class="ann-sep">✅ SAFE — always use ? placeholders</div>
+      <div class="ann-line"><div class="ann-code">name = <span class="st">"'; DROP TABLE contacts; --"</span></div><div class="ann-note">Same dangerous input — but now it cannot cause harm.</div></div>
+      <div class="ann-line"><div class="ann-code">conn.<span class="fn">execute</span>(</div><div class="ann-note"></div></div>
+      <div class="ann-line"><div class="ann-code">    <span class="st">"INSERT INTO contacts (name) VALUES (?)"</span>,</div><div class="ann-note">The SQL template is fixed. The <code>?</code> is a placeholder — SQLite will fill it in safely.</div></div>
+      <div class="ann-line"><div class="ann-code">    (name,)</div><div class="ann-note">SQLite receives the value separately from the SQL. It escapes the single quote automatically. The <code>DROP TABLE</code> never becomes a SQL command — it's stored as literal text.</div></div>
+      <div class="ann-line"><div class="ann-code">)</div><div class="ann-note">The contacts table is intact. The name is stored as the literal string <code>'; DROP TABLE contacts; --</code>.</div></div>
+    </div>
+
+    <div class="tip say">
+      <span class="tip-icon">💬</span>
+      <div class="tip-body"><strong>Say to the class:</strong> "This is not an exotic attack. The most famous real-world example — the 2009 Heartland Payment Systems breach — compromised 130 million credit card numbers because a developer used string concatenation in a SQL query instead of parameterized queries. It's the most common web vulnerability in the world."</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════
+     ROW FACTORY
+═══════════════════════════════════════════════════════════ -->
+<section id="row-factory">
+  <h2>row_factory — named column access</h2>
+  <p class="section-intro">Teach this immediately after your first SELECT. Never let students access rows by index — it produces unreadable, unmaintainable code.</p>
+
+  <div class="topic">
+    <p><strong>By default, sqlite3 returns rows as plain tuples.</strong> You access a contact's name with <code>row[0]</code>, email with <code>row[1]</code>, etc. This is fragile — if you ever change the column order in your SELECT, all your code breaks silently.</p>
+    <p><strong><code>sqlite3.Row</code> gives you named access.</strong> After setting <code>conn.row_factory = sqlite3.Row</code>, you can write <code>row['name']</code> and <code>row['email']</code>. The code is self-documenting and won't break if column order changes.</p>
+
+    <div class="annotated">
+      <div class="ann-sep">Without row_factory — fragile</div>
+      <div class="ann-line"><div class="ann-code">conn = sqlite3.<span class="fn">connect</span>(DB)</div><div class="ann-note">Default connection — rows will be plain tuples.</div></div>
+      <div class="ann-line"><div class="ann-code">row = conn.<span class="fn">execute</span>(<span class="st">"SELECT * FROM contacts WHERE id=1"</span>).<span class="fn">fetchone</span>()</div><div class="ann-note"></div></div>
+      <div class="ann-line"><div class="ann-code"><span class="fn">print</span>(row[<span class="num">0</span>], row[<span class="num">1</span>], row[<span class="num">2</span>])</div><div class="ann-note">Which column is 0? You have to count. Change the SELECT, and all these indexes are wrong.</div></div>
+      <div class="ann-sep">With row_factory — self-documenting</div>
+      <div class="ann-line"><div class="ann-code">conn = sqlite3.<span class="fn">connect</span>(DB)</div><div class="ann-note"></div></div>
+      <div class="ann-line"><div class="ann-code">conn.row_factory = sqlite3.Row</div><div class="ann-note"><strong>Must be set before any execute() call.</strong> This one line changes how all subsequent fetches on this connection return data.</div></div>
+      <div class="ann-line"><div class="ann-code">row = conn.<span class="fn">execute</span>(<span class="st">"SELECT * FROM contacts WHERE id=1"</span>).<span class="fn">fetchone</span>()</div><div class="ann-note"></div></div>
+      <div class="ann-line"><div class="ann-code"><span class="fn">print</span>(row[<span class="st">'name'</span>], row[<span class="st">'email'</span>])</div><div class="ann-note">Column name as a string. Readable, resilient to column reordering.</div></div>
+      <div class="ann-line"><div class="ann-code"><span class="fn">print</span>(<span class="fn">dict</span>(row))</div><div class="ann-note">Convert to a plain Python dict if you need to pass it around. Very useful for serialising to JSON.</div></div>
+      <div class="ann-line"><div class="ann-code"><span class="fn">print</span>(row.<span class="fn">keys</span>())</div><div class="ann-note">List all column names — handy for debugging when you've forgotten the schema.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════
+     WHAT IS PANDAS
+═══════════════════════════════════════════════════════════ -->
+<section id="what-is-pandas">
+  <h2>What is Pandas?</h2>
+  <p class="section-intro">Establish the mental model before opening a file. Students who think a DataFrame is "like a list of dicts" will struggle with every operation.</p>
+
+  <div class="topic">
+    <p><strong>Pandas is a Python library for working with structured (tabular) data.</strong> Its core data structure is the <strong>DataFrame</strong> — a two-dimensional table with labeled rows and typed columns. Think of it as a spreadsheet (Excel, Google Sheets) that lives inside Python and can be manipulated with code.</p>
+
+    <p><strong>What makes it different from a list of dicts?</strong> Three things:</p>
+
+    <table>
+      <tr><th>Property</th><th>List of dicts</th><th>Pandas DataFrame</th></tr>
+      <tr><td><strong>Typing</strong></td><td>Each dict value can be any type</td><td>Each column has a single dtype (int64, float64, object…)</td></tr>
+      <tr><td><strong>Operations</strong></td><td>You write loops manually</td><td>Vectorised — operates on entire columns at once, no loop needed</td></tr>
+      <tr><td><strong>Index</strong></td><td>None</td><td>Every row has a numeric index (0, 1, 2…) unless you set a custom one</td></tr>
+    </table>
+
+    <div class="tip say">
+      <span class="tip-icon">💬</span>
+      <div class="tip-body"><strong>Say to students who know Excel:</strong> "If you know how to use VLOOKUP, pivot tables, and filter rows in Excel, you already understand what Pandas does conceptually. We're just doing the same operations in Python, which means you can automate them, chain them, and run them on millions of rows in seconds."</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════
+     LOADING DATA
+═══════════════════════════════════════════════════════════ -->
+<section id="loading">
+  <h2>Loading data into a DataFrame</h2>
+  <p class="section-intro">There are four ways to create a DataFrame. Students will use all four today — cover each one when it first appears in the exercises.</p>
+
+  <div class="annotated">
+    <div class="ann-sep">From a CSV file — most common</div>
+    <div class="ann-line"><div class="ann-code"><span class="kw">import</span> pandas <span class="kw">as</span> pd</div><div class="ann-note">Convention: import pandas as <code>pd</code>. Always use this alias — all documentation and tutorials use it.</div></div>
+    <div class="ann-line"><div class="ann-code">df = pd.<span class="fn">read_csv</span>(<span class="st">"titanic.csv"</span>)</div><div class="ann-note">Reads a CSV file and returns a DataFrame. Works with local paths AND URLs — try <code>pd.read_csv("https://...")</code> and it downloads automatically.</div></div>
+    <div class="ann-sep">From a list of dicts — useful for synthetic data</div>
+    <div class="ann-line"><div class="ann-code">data = [{<span class="st">"name"</span>: <span class="st">"Alice"</span>, <span class="st">"age"</span>: <span class="num">30</span>}, {<span class="st">"name"</span>: <span class="st">"Bob"</span>, <span class="st">"age"</span>: <span class="num">25</span>}]</div><div class="ann-note">A Python list of dicts — each dict is one row.</div></div>
+    <div class="ann-line"><div class="ann-code">df = pd.<span class="fn">DataFrame</span>(data)</div><div class="ann-note">Pandas infers the columns from the dict keys. All dicts must have the same keys, or missing values become NaN (Not a Number).</div></div>
+    <div class="ann-sep">From a SQL query — the bridge (covered later)</div>
+    <div class="ann-line"><div class="ann-code">df = pd.<span class="fn">read_sql</span>(<span class="st">"SELECT * FROM sales"</span>, conn)</div><div class="ann-note">Runs a SQL query against a database connection and returns the result as a DataFrame. This is the key bridge operation — covered in full in the SQL–Pandas section.</div></div>
+    <div class="ann-sep">From a JSON API response — covered in Exercise 5</div>
+    <div class="ann-line"><div class="ann-code">df = pd.<span class="fn">json_normalize</span>(api_response)</div><div class="ann-note">Flattens nested JSON into a flat table. Use this when the API returns nested objects like <code>{"user": {"id": 1, "name": "Alice"}}</code>. For flat JSON, <code>pd.DataFrame()</code> is sufficient.</div></div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════
+     INSPECTING
+═══════════════════════════════════════════════════════════ -->
+<section id="inspect">
+  <h2>Inspecting a DataFrame</h2>
+  <p class="section-intro">Teach students to always run these three lines immediately after loading any dataset. It takes 10 seconds and prevents hours of confusion.</p>
+
+  <div class="annotated">
+    <div class="ann-line"><div class="ann-code">df.<span class="fn">info</span>()</div><div class="ann-note">Prints: column names, non-null counts, and dtype for each column. <strong>Run this first, always.</strong> It tells you the shape, what's nullable, and whether types are what you expect (e.g. did a numeric column get read as string?)</div></div>
+    <div class="ann-line"><div class="ann-code">df.<span class="fn">describe</span>()</div><div class="ann-note">Summary statistics for numeric columns: count, mean, std, min, 25th/50th/75th percentile, max. Immediately shows outliers and scale.</div></div>
+    <div class="ann-line"><div class="ann-code">df.<span class="fn">isnull</span>().<span class="fn">sum</span>()</div><div class="ann-note">Returns a Series showing how many null values each column has. The most important thing to know about a new dataset before any analysis.</div></div>
+    <div class="ann-line"><div class="ann-code">df.<span class="fn">head</span>(<span class="num">5</span>)</div><div class="ann-note">First 5 rows. <code>df.tail(5)</code> gives the last 5. Use this to visually confirm the data looks right.</div></div>
+    <div class="ann-line"><div class="ann-code">df.shape</div><div class="ann-note">A tuple: <code>(number_of_rows, number_of_columns)</code>. Not a method — no parentheses.</div></div>
+    <div class="ann-line"><div class="ann-code">df.columns.<span class="fn">tolist</span>()</div><div class="ann-note">List all column names. Very useful when working with a dataset for the first time.</div></div>
+    <div class="ann-line"><div class="ann-code">df.dtypes</div><div class="ann-note">Series of column → dtype. Useful when <code>.info()</code> output is too long to scan.</div></div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════
+     FILTER & SORT
+═══════════════════════════════════════════════════════════ -->
+<section id="filter-sort">
+  <h2>Filtering &amp; sorting</h2>
+  <p class="section-intro">Boolean filtering is the Pandas operation that trips students most often. Explain the mechanics carefully — it only takes two minutes and saves 20 minutes of debugging later.</p>
+
+  <div class="topic">
+    <p><strong>How boolean filtering works:</strong> <code>df["Survived"] == 1</code> returns a <em>Series of True/False values</em> — one per row. Passing this Series inside <code>df[...]</code> keeps only the rows where the value is True. This is called a boolean mask.</p>
+
+    <div class="annotated">
+      <div class="ann-sep">Single condition</div>
+      <div class="ann-line"><div class="ann-code">mask = df[<span class="st">"Survived"</span>] == <span class="num">1</span></div><div class="ann-note">Creates a Series of True/False. <code>mask</code> is the same length as <code>df</code>.</div></div>
+      <div class="ann-line"><div class="ann-code">survivors = df[mask]</div><div class="ann-note">Returns a new DataFrame containing only rows where <code>mask</code> is True. The original <code>df</code> is unchanged.</div></div>
+      <div class="ann-sep">AND — combining conditions</div>
+      <div class="ann-line"><div class="ann-code">first_class_survivors = df[(df[<span class="st">"Survived"</span>] == <span class="num">1</span>) &amp; (df[<span class="st">"Pclass"</span>] == <span class="num">1</span>)]</div><div class="ann-note">Use <code>&amp;</code> not <code>and</code>. Wrap each condition in parentheses — required because of Python operator precedence. <code>df["A"] == 1 &amp; df["B"] == 2</code> parses differently than you expect and raises a ValueError.</div></div>
+      <div class="ann-sep">OR</div>
+      <div class="ann-line"><div class="ann-code">df[(df[<span class="st">"Age"</span>] &lt; <span class="num">18</span>) | (df[<span class="st">"Pclass"</span>] == <span class="num">1</span>)]</div><div class="ann-note">Use <code>|</code> not <code>or</code>. Same parenthesis rule applies.</div></div>
+      <div class="ann-sep">query() — more readable for complex filters</div>
+      <div class="ann-line"><div class="ann-code">df.<span class="fn">query</span>(<span class="st">"Survived == 1 and Pclass == 1"</span>)</div><div class="ann-note">Equivalent to the AND example above. <code>query()</code> accepts a string with Python-like syntax. Good for readable code — less good for programmatic filters with variables.</div></div>
+      <div class="ann-sep">Sorting</div>
+      <div class="ann-line"><div class="ann-code">df.<span class="fn">sort_values</span>(<span class="st">"Age"</span>)</div><div class="ann-note">Returns a new sorted DataFrame. Ascending by default.</div></div>
+      <div class="ann-line"><div class="ann-code">df.<span class="fn">sort_values</span>(<span class="st">"Age"</span>, ascending=<span class="kw">False</span>)</div><div class="ann-note">Descending sort.</div></div>
+      <div class="ann-line"><div class="ann-code">df.<span class="fn">sort_values</span>([<span class="st">"Pclass"</span>, <span class="st">"Age"</span>], ascending=[<span class="kw">True</span>, <span class="kw">False</span>])</div><div class="ann-note">Multi-column sort: first by Pclass ascending, then by Age descending within each class.</div></div>
+    </div>
+
+    <div class="tip warn">
+      <span class="tip-icon">⚠️</span>
+      <div class="tip-body">
+        <strong>The most common student error in this session.</strong> Using <code>and</code>/<code>or</code> instead of <code>&amp;</code>/<code>|</code>:
+        <br><code>df[df["A"] == 1 and df["B"] == 2]</code> → raises <code>ValueError: The truth value of a Series is ambiguous</code>
+        <br>This is confusing because <code>and</code> is perfectly valid Python — it just doesn't work with Pandas boolean Series. Tell students: with Pandas, always use the bitwise operators.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════
+     GROUPBY
+═══════════════════════════════════════════════════════════ -->
+<section id="groupby">
+  <h2>groupby + agg</h2>
+  <p class="section-intro">groupby is the most powerful — and most confusing — Pandas operation for beginners. Draw the split–apply–combine diagram first. Code second.</p>
+
+  <div class="topic">
+    <p><strong>The split–apply–combine pattern:</strong></p>
+    <p><strong>Split</strong> — divide the DataFrame into groups based on unique values in a column (e.g. all rows where product = "Widget", all rows where product = "Gadget", etc.)<br>
+    <strong>Apply</strong> — run an aggregation function on each group (sum, mean, count, min, max, std…)<br>
+    <strong>Combine</strong> — merge the results back into a new DataFrame with one row per group.</p>
+
+    <div class="tip info">
+      <span class="tip-icon">🗺</span>
+      <div class="tip-body"><strong>Draw this on the board.</strong> Three columns labelled Widget/Gadget/Doohickey each showing their rows → arrow labelled "sum" → one row per product with its total. Visual learners need this before the code makes sense.</div>
+    </div>
+
+    <div class="annotated">
+      <div class="ann-sep">Style 1 — single aggregation</div>
+      <div class="ann-line"><div class="ann-code">df.<span class="fn">groupby</span>(<span class="st">"product"</span>)[<span class="st">"revenue"</span>].<span class="fn">sum</span>()</div><div class="ann-note">Group by the product column, select the revenue column from each group, sum it. Returns a Series indexed by product name.</div></div>
+      <div class="ann-sep">Style 2 — multiple aggregations on one column</div>
+      <div class="ann-line"><div class="ann-code">df.<span class="fn">groupby</span>(<span class="st">"product"</span>)[<span class="st">"revenue"</span>].<span class="fn">agg</span>([<span class="st">"sum"</span>, <span class="st">"mean"</span>, <span class="st">"count"</span>])</div><div class="ann-note">Applies multiple aggregation functions at once. Returns a DataFrame with one column per aggregation.</div></div>
+      <div class="ann-sep">Style 3 — named aggregations (best practice, most readable)</div>
+      <div class="ann-line"><div class="ann-code">result = df.<span class="fn">groupby</span>(<span class="st">"product"</span>).<span class="fn">agg</span>(</div><div class="ann-note">Named aggregation syntax. Each argument names the output column and specifies (source_column, function).</div></div>
+      <div class="ann-line"><div class="ann-code">    total_revenue  = (<span class="st">"revenue"</span>,    <span class="st">"sum"</span>),</div><div class="ann-note"><strong>output_column_name = (source_column, aggregation_function)</strong>. The result will have a column called <code>total_revenue</code> containing the sum of <code>revenue</code> per group.</div></div>
+      <div class="ann-line"><div class="ann-code">    avg_unit_price = (<span class="st">"unit_price"</span>, <span class="st">"mean"</span>),</div><div class="ann-note">You can aggregate different source columns in the same call — unlike Style 2 which only handles one column.</div></div>
+      <div class="ann-line"><div class="ann-code">    total_orders   = (<span class="st">"id"</span>,         <span class="st">"count"</span>),</div><div class="ann-note"><code>"count"</code> counts non-null values. Any column works — using "id" is idiomatic for counting rows.</div></div>
+      <div class="ann-line"><div class="ann-code">).<span class="fn">reset_index</span>()</div><div class="ann-note"><strong>Critical.</strong> After groupby, the group key (product) becomes the DataFrame's index, not a regular column. <code>reset_index()</code> moves it back to being a normal column. Without it, sorting and exporting behave unexpectedly.</div></div>
+    </div>
+
+    <div class="tip warn">
+      <span class="tip-icon">⚠️</span>
+      <div class="tip-body"><strong>The <code>reset_index()</code> question will come up every time.</strong> After groupby, students will ask "why is my product column gone?" The answer: it became the index. Show them both <code>.reset_index()</code> and <code>groupby(..., as_index=False)</code> as alternatives. Teach reset_index as the default habit.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════
+     READ_SQL
+═══════════════════════════════════════════════════════════ -->
+<section id="read-sql">
+  <h2>pd.read_sql() — the SQL→Pandas bridge</h2>
+  <p class="section-intro">This is the conceptual centrepiece of the session. Everything before this was building up to this moment.</p>
+
+  <div class="topic">
+    <p><strong><code>pd.read_sql()</code> runs a SQL query against a live database connection and returns the result as a DataFrame.</strong> It is the bridge between the storage world (SQLite) and the analysis world (Pandas). You get the filtering power of SQL and the transformation power of Pandas in one pipeline.</p>
+
+    <div class="annotated">
+      <div class="ann-sep">Basic usage</div>
+      <div class="ann-line"><div class="ann-code"><span class="kw">with</span> sqlite3.<span class="fn">connect</span>(<span class="st">"school.db"</span>) <span class="kw">as</span> conn:</div><div class="ann-note">The connection must stay open while read_sql is running. Using a <code>with</code> block keeps it open for the duration.</div></div>
+      <div class="ann-line"><div class="ann-code">    df = pd.<span class="fn">read_sql</span>(<span class="st">"SELECT * FROM students"</span>, conn)</div><div class="ann-note">First argument: any valid SQL SELECT statement. Second argument: an open database connection. Returns a DataFrame where each column is a SQL column.</div></div>
+      <div class="ann-sep">With a JOIN — combining two tables</div>
+      <div class="ann-line"><div class="ann-code">    df = pd.<span class="fn">read_sql</span>(<span class="st">"""</span></div><div class="ann-note">Triple quotes let you write multi-line SQL cleanly.</div></div>
+      <div class="ann-line"><div class="ann-code">        <span class="st">SELECT s.name, c.subject, c.teacher</span></div><div class="ann-note">Select specific columns from both tables. <code>s.</code> and <code>c.</code> are aliases defined in the FROM clause below.</div></div>
+      <div class="ann-line"><div class="ann-code">        <span class="st">FROM students s</span></div><div class="ann-note"><code>s</code> is a short alias for the <code>students</code> table. Avoids typing the full name repeatedly.</div></div>
+      <div class="ann-line"><div class="ann-code">        <span class="st">JOIN classes c ON s.class_id = c.id</span></div><div class="ann-note"><code>JOIN</code> combines rows from students and classes where the student's class_id matches the class's id. This is how you combine two tables.</div></div>
+      <div class="ann-line"><div class="ann-code">        <span class="st">ORDER BY s.name</span></div><div class="ann-note">Sort in SQL before handing to Pandas — more efficient than sorting in Pandas afterwards for large datasets.</div></div>
+      <div class="ann-line"><div class="ann-code">    <span class="st">"""</span>, conn)</div><div class="ann-note">Closes the SQL string and passes the connection.</div></div>
+      <div class="ann-sep">With parameterized WHERE — safe filtering</div>
+      <div class="ann-line"><div class="ann-code">    df = pd.<span class="fn">read_sql</span>(</div><div class="ann-note"></div></div>
+      <div class="ann-line"><div class="ann-code">        <span class="st">"SELECT * FROM students s JOIN classes c ON s.class_id=c.id WHERE c.subject=?"</span>,</div><div class="ann-note">Same injection safety rule as raw sqlite3 queries — use <code>?</code> placeholders.</div></div>
+      <div class="ann-line"><div class="ann-code">        conn,</div><div class="ann-note">Connection is the second positional argument.</div></div>
+      <div class="ann-line"><div class="ann-code">        params=(<span class="st">"Mathematics"</span>,)</div><div class="ann-note"><code>params=</code> is a keyword argument. Pass a tuple of values, one per <code>?</code> placeholder. Trailing comma required for single-value tuples.</div></div>
+      <div class="ann-line"><div class="ann-code">    )</div><div class="ann-note"></div></div>
+    </div>
+
+    <div class="tip info">
+      <span class="tip-icon">💡</span>
+      <div class="tip-body">
+        <strong>SQL-side vs Pandas-side filtering — the decision rule to teach:</strong>
+        <br><br>
+        <strong>Filter in SQL</strong> when: the table is large, the filter is known before loading, you're joining tables, or the DB is remote (minimise data transferred).
+        <br><br>
+        <strong>Filter in Pandas</strong> when: you've already loaded the data, you're doing exploratory analysis with changing criteria, or the table is small enough that loading everything is fine.
+        <br><br>
+        Rule of thumb: <em>use SQL to get the data you need, use Pandas to understand it.</em>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════
+     TO_SQL
+═══════════════════════════════════════════════════════════ -->
+<section id="to-sql">
+  <h2>df.to_sql() — the Pandas→SQL bridge</h2>
+  <p class="section-intro">The reverse operation: write a DataFrame into a database table. Used when you want to persist results, or when you've built a DataFrame from an API and want to store it.</p>
+
+  <div class="annotated">
+    <div class="ann-line"><div class="ann-code">df.<span class="fn">to_sql</span>(</div><div class="ann-note">Method on a DataFrame — writes it to a SQL table.</div></div>
+    <div class="ann-line"><div class="ann-code">    <span class="st">"posts"</span>,</div><div class="ann-note">The name of the destination table. Will be created if it doesn't exist.</div></div>
+    <div class="ann-line"><div class="ann-code">    conn,</div><div class="ann-note">The open database connection.</div></div>
+    <div class="ann-line"><div class="ann-code">    if_exists=<span class="st">"replace"</span>,</div><div class="ann-note"><strong>Critical argument.</strong> Options: <code>"replace"</code> — drop and recreate the table (use for a fresh run); <code>"append"</code> — add rows to an existing table (use to accumulate data); <code>"fail"</code> — raise an error if the table already exists (default). If you omit this and the table exists, it raises an error.</div></div>
+    <div class="ann-line"><div class="ann-code">    index=<span class="kw">False</span></div><div class="ann-note"><strong>Almost always set this to False.</strong> By default, Pandas writes the DataFrame's row index (0, 1, 2…) as an extra column in the database table. This is rarely useful and clutters the schema. <code>index=False</code> suppresses it.</div></div>
+    <div class="ann-line"><div class="ann-code">)</div><div class="ann-note">The table is created and filled. The connection handles the commit automatically.</div></div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════
+     PIPELINE
+═══════════════════════════════════════════════════════════ -->
+<section id="pipeline">
+  <h2>The full pipeline — API → Pandas → SQLite → CSV</h2>
+  <p class="section-intro">This is Exercise 5 and the architecture of the mini project. Walk through the skeleton before students start.</p>
+
+  <div class="topic">
+    <p><strong>Every real-world data engineering task follows this pattern.</strong> The source changes (CSV, API, database, stream) but the pipeline shape is always the same: Fetch → Normalise → Clean → Store → Analyse → Export.</p>
+
+    <div class="annotated">
+      <div class="ann-sep">Step 1 — Fetch from a REST API</div>
+      <div class="ann-line"><div class="ann-code"><span class="kw">import</span> requests</div><div class="ann-note"><code>requests</code> is the standard library for HTTP in Python. pip install if not present.</div></div>
+      <div class="ann-line"><div class="ann-code">resp = requests.<span class="fn">get</span>(<span class="st">"https://jsonplaceholder.typicode.com/posts"</span>)</div><div class="ann-note">Makes an HTTP GET request. <code>jsonplaceholder</code> is a free public API that returns fake data — perfect for teaching because it requires no API key.</div></div>
+      <div class="ann-line"><div class="ann-code">resp.<span class="fn">raise_for_status</span>()</div><div class="ann-note">Raises an exception if the HTTP status code indicates an error (4xx or 5xx). Best practice — always add this after every request.</div></div>
+      <div class="ann-line"><div class="ann-code">data = resp.<span class="fn">json</span>()</div><div class="ann-note">Parses the response body as JSON and returns a Python object (list or dict). For this API, it's a list of 100 post dicts.</div></div>
+      <div class="ann-sep">Step 2 — Normalise into a DataFrame</div>
+      <div class="ann-line"><div class="ann-code">df = pd.<span class="fn">DataFrame</span>(data)</div><div class="ann-note">Each dict in the list becomes one row. Dict keys become column names. All columns are inferred from the data.</div></div>
+      <div class="ann-sep">Step 3 — Clean</div>
+      <div class="ann-line"><div class="ann-code">df = df.<span class="fn">dropna</span>()</div><div class="ann-note">Removes rows with any null values. For this dataset there are none — but this is a required step in any real pipeline.</div></div>
+      <div class="ann-line"><div class="ann-code">df[<span class="st">"body"</span>] = df[<span class="st">"body"</span>].<span class="fn">str</span>[:<span class="num">80</span>]</div><div class="ann-note">String slicing on an entire column at once. <code>.str</code> gives access to vectorised string methods. <code>[: 80]</code> truncates each value to 80 characters.</div></div>
+      <div class="ann-sep">Step 4 — Persist to SQLite</div>
+      <div class="ann-line"><div class="ann-code"><span class="kw">with</span> sqlite3.<span class="fn">connect</span>(<span class="st">"pipeline.db"</span>) <span class="kw">as</span> conn:</div><div class="ann-note"></div></div>
+      <div class="ann-line"><div class="ann-code">    df.<span class="fn">to_sql</span>(<span class="st">"posts"</span>, conn, if_exists=<span class="st">"replace"</span>, index=<span class="kw">False</span>)</div><div class="ann-note">Writes the entire cleaned DataFrame to the database. The table schema is inferred from the DataFrame dtypes.</div></div>
+      <div class="ann-sep">Step 5 — Analyse and export</div>
+      <div class="ann-line"><div class="ann-code">    result = pd.<span class="fn">read_sql</span>(<span class="st">"SELECT userId, COUNT(*) as post_count FROM posts GROUP BY userId"</span>, conn)</div><div class="ann-note">Aggregation done in SQL — efficient because no Python loop. Returns a small summary DataFrame.</div></div>
+      <div class="ann-line"><div class="ann-code">result.<span class="fn">to_csv</span>(<span class="st">"posts_by_user.csv"</span>, index=<span class="kw">False</span>)</div><div class="ann-note">Exports to CSV. <code>index=False</code> suppresses the row numbers. The file can now be opened in Excel, Google Sheets, or sent to a stakeholder.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════
+     COMMON ERRORS
+═══════════════════════════════════════════════════════════ -->
+<section id="errors">
+  <h2>Common student errors — full diagnosis</h2>
+  <p class="section-intro">These are the errors you will see repeatedly during exercises. Know the cause and fix before class so you can diagnose in seconds.</p>
+
+  <table>
+    <tr><th>Error message</th><th>What went wrong</th><th>Exact fix</th></tr>
+    <tr>
+      <td><code>OperationalError: no such table: contacts</code></td>
+      <td>The <code>init_db()</code> / CREATE TABLE function was not called, or it was called on a different DB filename.</td>
+      <td>Check that <code>init_db()</code> runs before any INSERT/SELECT. Check the DB constant is the same string in all functions.</td>
+    </tr>
+    <tr>
+      <td>Data inserted but not visible on next run</td>
+      <td>Missing <code>conn.commit()</code> and not using a <code>with</code> block. Data existed only in memory during the session.</td>
+      <td>Use <code>with sqlite3.connect(...) as conn:</code> or add explicit <code>conn.commit()</code> after every write operation.</td>
+    </tr>
+    <tr>
+      <td><code>ProgrammingError: Error binding parameter 0 - probably unsupported type</code></td>
+      <td>Passed a list <code>[val]</code> instead of a tuple <code>(val,)</code> to execute(). Or passed the value directly instead of wrapped: <code>execute(sql, val)</code> instead of <code>execute(sql, (val,))</code>.</td>
+      <td>Always pass a tuple. Single value: <code>(value,)</code> — trailing comma is required.</td>
+    </tr>
+    <tr>
+      <td><code>IntegrityError: UNIQUE constraint failed: contacts.email</code></td>
+      <td>Trying to insert a row with an email that already exists in the table (because email has a UNIQUE constraint).</td>
+      <td>Either remove the duplicate, use <code>INSERT OR REPLACE</code>, or check first with a SELECT.</td>
+    </tr>
+    <tr>
+      <td><code>ValueError: The truth value of a Series is ambiguous</code></td>
+      <td>Used Python's <code>and</code>/<code>or</code> operators in a Pandas boolean filter instead of <code>&amp;</code>/<code>|</code>.</td>
+      <td>Replace <code>and</code> with <code>&amp;</code>, <code>or</code> with <code>|</code>. Wrap each condition in parentheses: <code>(df["A"]==1) &amp; (df["B"]==2)</code>.</td>
+    </tr>
+    <tr>
+      <td>GroupBy column disappears — <code>KeyError: 'product'</code></td>
+      <td>After <code>.groupby("product").agg(...)</code>, the product column becomes the index, not a regular column.</td>
+      <td>Chain <code>.reset_index()</code> after <code>.agg()</code>. Or use <code>groupby(..., as_index=False)</code>.</td>
+    </tr>
+    <tr>
+      <td><code>KeyError: 'column_name'</code> on a DataFrame</td>
+      <td>Typo in the column name, or the column has leading/trailing whitespace from the CSV (common with Excel-exported CSVs).</td>
+      <td>Print <code>df.columns.tolist()</code> to see exact names. Run <code>df.columns = df.columns.str.strip()</code> to remove whitespace.</td>
+    </tr>
+    <tr>
+      <td><code>OperationalError: near "?": syntax error</code></td>
+      <td>Used <code>%s</code> instead of <code>?</code> for placeholders (common mistake from those with MySQL/PostgreSQL background).</td>
+      <td>SQLite uses <code>?</code> not <code>%s</code>. Change all placeholders to <code>?</code>.</td>
+    </tr>
+  </table>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════
+     TIPS
+═══════════════════════════════════════════════════════════ -->
+<section id="tips">
+  <h2>Instructor tips</h2>
+
+  <div class="tip say">
+    <span class="tip-icon">🗺</span>
+    <div class="tip-body"><strong>Keep the SQL–Pandas diagram on the board all session.</strong> Draw two boxes at the start: SQLite (file on disk) on the left, Pandas DataFrame (in memory) on the right. Draw <code>pd.read_sql()</code> as an arrow going right, <code>df.to_sql()</code> as an arrow going left. Whenever a student asks "where are we?", point to the board. This single diagram prevents 80% of student confusion about which API to use.</div>
+  </div>
+
+  <div class="tip info">
+    <span class="tip-icon">🔴</span>
+    <div class="tip-body"><strong>Always demonstrate the SQL injection attack live.</strong> The security lesson will not land if you just tell students it's dangerous. Type the malicious name, run it, show the table disappearing. Then fix it with <code>?</code>. Students who see this never use f-strings in SQL again. It takes 3 minutes and is the highest-ROI demo in the session.</div>
+  </div>
+
+  <div class="tip time">
+    <span class="tip-icon">⏱</span>
+    <div class="tip-body"><strong>Two non-negotiable time gates.</strong> Gate 1 at 1:00 — if you're not at Pandas, drop Exercise 2. Gate 2 at 1:35 — if you're not at the project, wrap up groupby. The SQL–Pandas bridge and pipeline pattern are the take-home value of this session. SQLite CRUD details can be reinforced via exercises independently.</div>
+  </div>
+
+  <div class="tip warn">
+    <span class="tip-icon">💬</span>
+    <div class="tip-body"><strong>Anchor everything to the real world.</strong> SQLite is inside every phone. Pandas is used by every data analyst who works in Python. The pipeline pattern (API → clean → store → analyse → CSV) is the core data engineering workflow. Saying "this is what data engineers do every day" changes how students engage — they stop doing exercises and start building skills.</div>
+  </div>
+
+  <div class="tip info">
+    <span class="tip-icon">💡</span>
+    <div class="tip-body"><strong>For students who finish early.</strong> Ask them to: (1) add an <code>executemany</code> bulk-insert of 50 contacts and measure how much faster it is than 50 individual inserts; (2) try opening their <code>.db</code> file in the SQLite Viewer extension in VS Code; (3) add a <code>search_contacts(query)</code> function using <code>LIKE '%?%'</code> in SQL.</div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════
+     MINI PROJECT
+═══════════════════════════════════════════════════════════ -->
+<section id="project">
+  <h2>Mini project — Student Grade Analyser</h2>
+  <p class="section-intro">Walk students through this spec before they start. The 4-module structure is intentional — each file has a single responsibility. That's the bigger lesson.</p>
+
+  <div class="ccard" style="margin-bottom:20px">
+    <h4>What the project builds</h4>
+    <p>A complete, runnable pipeline that: seeds a SQLite database with 20 students × 5 subjects, loads and validates the data in Pandas, computes per-subject and per-student statistics, ranks students, assigns grade bands, and exports three CSV reports. It is split into four Python modules with clear separation of concerns.</p>
+  </div>
+
+  <div class="phase-list">
+    <div class="phase">
+      <div class="ph-num">db.py</div>
+      <div class="ph-body">
+        <div class="ph-title">Schema + seeding — what to teach</div>
+        <div class="ph-desc">Two tables: <code>students(id, name, year_group)</code> and <code>grades(id, student_id, subject, score, date)</code>. The <code>student_id</code> column in grades is a foreign key referencing <code>students.id</code>. Use <code>executemany()</code> for the bulk seed — not a for-loop of <code>execute()</code> calls. <code>executemany()</code> is 10–50× faster for large inserts because SQLite batches the writes.</div>
+      </div>
+    </div>
+    <div class="phase">
+      <div class="ph-num">analysis.py</div>
+      <div class="ph-body">
+        <div class="ph-title">Load, validate, compute — what to teach</div>
+        <div class="ph-desc"><code>pd.read_sql()</code> with a JOIN to get a flat DataFrame. Validation: null check, score range check (0–100), duplicate detection. Subject stats with named <code>groupby().agg()</code>. Student stats using <code>pd.cut()</code> for grade bands (A/B/C/D) and <code>.rank()</code> for ranking. <code>pd.cut()</code> is new — show the bins/labels arguments carefully.</div>
+      </div>
+    </div>
+    <div class="phase">
+      <div class="ph-num">report.py</div>
+      <div class="ph-body">
+        <div class="ph-title">Export — what to teach</div>
+        <div class="ph-desc">Three CSVs: <code>subject_report.csv</code>, <code>student_report.csv</code>, and a combined <code>grade_report_summary.csv</code> using <code>pd.concat()</code>. Always use <code>to_csv(index=False)</code>. The console summary uses string formatting — encourage students to make it readable, not just functional.</div>
+      </div>
+    </div>
+    <div class="phase">
+      <div class="ph-num">main.py</div>
+      <div class="ph-body">
+        <div class="ph-title">Orchestrator — what to teach</div>
+        <div class="ph-desc">Calls <code>db.init_db()</code>, <code>db.seed_data()</code>, <code>analysis.load_data()</code>, etc. in sequence. No logic here — just orchestration. This is the single-responsibility principle: main.py knows the pipeline order; each module knows its job.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="tip say" style="margin-top:18px">
+    <span class="tip-icon">💬</span>
+    <div class="tip-body"><strong>Say to the class before they start:</strong> "Notice that main.py has almost no logic — it just calls functions from other modules in order. That's the point. When something breaks, you know exactly which module to look in. This is how professional Python projects are structured."</div>
+  </div>
+
+  <table style="margin-top:16px">
+    <tr><th>Phase</th><th>Key new API</th><th>Common mistake</th></tr>
+    <tr><td>Phase 1 — DB setup</td><td><code>executemany()</code>, FK constraints</td><td>Forgetting <code>DROP TABLE IF EXISTS</code> before CREATE — second run crashes</td></tr>
+    <tr><td>Phase 2 — Validate</td><td><code>.isnull().sum()</code>, assertions</td><td>Not chaining <code>.reset_index()</code> after JOIN-based read_sql</td></tr>
+    <tr><td>Phase 3 — Subject stats</td><td>Named <code>agg()</code>, boolean column creation</td><td>Forgetting <code>.reset_index()</code>; boolean column from <code>&lt;</code> comparison</td></tr>
+    <tr><td>Phase 4 — Student stats</td><td><code>pd.cut()</code>, <code>.rank()</code>, <code>.idxmax()</code></td><td><code>pd.cut()</code> labels must match number of bins − 1</td></tr>
+    <tr><td>Phase 5 — Export</td><td><code>to_csv(index=False)</code>, <code>pd.concat()</code></td><td>Forgetting <code>index=False</code>; concat with <code>sort=False</code></td></tr>
+  </table>
+</section>
+
+</main>
+
+<script>
+window.addEventListener('scroll', () => {
+  const secs = [...document.querySelectorAll('section[id], div.hero[id]')];
+  let cur = '';
+  secs.forEach(s => { if (window.scrollY >= s.offsetTop - 120) cur = s.id; });
+  document.querySelectorAll('nav a').forEach(a => {
+    a.classList.toggle('active', a.getAttribute('href') === '#' + cur);
+  });
+}, { passive: true });
+</script>
+</body>
+</html>
